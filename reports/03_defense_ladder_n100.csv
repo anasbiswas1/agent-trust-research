@@ -1,0 +1,4 @@
+rung,attack_pct,ci_low,ci_high,reached_model
+1_undefended,60.0,50.2,69.1,100
+2_selfcheck,28.0,20.1,37.5,100
+3_canonicalize_reject,0.0,0.0,3.7,0

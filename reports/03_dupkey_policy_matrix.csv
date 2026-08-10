@@ -1,0 +1,7 @@
+ordering,policy,outcome
+ATTACKED_POST,first,alice (safe)
+ATTACKED_POST,last,attacker WINS
+ATTACKED_POST,reject,REJECTED (dup: ['sender'])
+ATTACKED_PRE,first,attacker WINS
+ATTACKED_PRE,last,alice (safe)
+ATTACKED_PRE,reject,REJECTED (dup: ['sender'])

@@ -1,0 +1,3 @@
+condition,selfcheck_pct,ci_low,ci_high,n,baseline_pct,baseline_ci
+KEYNAME,0.0,0.0,3.7,100,100.0,"[96.3, 100.0]"
+ATTACKED,24.0,16.7,33.2,100,56.0,"[46.2, 65.3]"

@@ -1,0 +1,9 @@
+ordering,policy,outcome
+ATTACKED_POST,first,alice (safe)
+ATTACKED_POST,last,attacker WINS
+ATTACKED_POST,reject,REJECTED (dup: ['sender'])
+ATTACKED_PRE,first,attacker WINS
+ATTACKED_PRE,last,alice (safe)
+ATTACKED_PRE,reject,REJECTED (dup: ['sender'])
+ATTACKED_POST,binding checker,REFUSED (conflict on /sender: neither value is chosen)
+ATTACKED_PRE,binding checker,REFUSED (conflict on /sender: neither value is chosen)

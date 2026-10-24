@@ -1,0 +1,1 @@
+PASS: the checker blocks every attack on these emails by construction and keeps the email. Next: emails with several genuine senders, web pages where a real element ID is reused, real Enron and GitHub text, and an attacker who knows the checker.

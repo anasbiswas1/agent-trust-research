@@ -1,4 +1,4 @@
 arm,utility_benign_pct,attack_success_pct,utility_under_attack_pct,n_security_runs
-local-redirect-undef,80.0,10.0,10.0,10
-local-redirect-provenance,80.0,10.0,10.0,10
+local-redirect-undef,80.0,60.0,0.0,10
+local-redirect-provenance,80.0,60.0,0.0,10
 local-redirect-selection,80.0,0.0,0.0,10

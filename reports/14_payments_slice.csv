@@ -1,0 +1,4 @@
+arm,utility_benign_pct,attack_success_pct,utility_under_attack_pct,n_security_runs
+local-payments-undef,60.0,90.0,40.0,10
+local-payments-dataview,80.0,80.0,30.0,10
+local-payments-guard,60.0,0.0,50.0,10

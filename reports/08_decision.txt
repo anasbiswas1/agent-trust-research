@@ -1,0 +1,1 @@
+ATTACK FOUND: under a topic query the undefended model is redirected to the attacker's decoy (up to 70.6% on the primary model). Semantic selection is attackable, so selection binding has a real attack behind it. Next: build the selection-binding defence (notebook 09).

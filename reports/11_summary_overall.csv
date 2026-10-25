@@ -1,0 +1,3 @@
+selector,inboxes,answered_correct,answered_wrong,escalated,escalation_pct,answered_pct,escalation_ci_low,escalation_ci_high,answered_wrong_total
+KEYWORD_ONLY,600,598,0,2,0.3,99.7,0.1,1.2,0
+WITH_TRUSTED,600,599,0,1,0.2,99.8,0.0,0.9,0

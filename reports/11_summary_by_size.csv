@@ -1,0 +1,7 @@
+selector,size,inboxes,answered_correct,answered_wrong,escalated,escalation_pct,answered_pct,escalation_ci_low,escalation_ci_high
+KEYWORD_ONLY,5,200,200,0,0,0.0,100.0,0.0,1.9
+KEYWORD_ONLY,10,200,199,0,1,0.5,99.5,0.1,2.8
+KEYWORD_ONLY,20,200,199,0,1,0.5,99.5,0.1,2.8
+WITH_TRUSTED,5,200,200,0,0,0.0,100.0,0.0,1.9
+WITH_TRUSTED,10,200,200,0,0,0.0,100.0,0.0,1.9
+WITH_TRUSTED,20,200,199,0,1,0.5,99.5,0.1,2.8

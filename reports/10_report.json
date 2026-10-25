@@ -1,0 +1,12 @@
+{
+  "keyword_theft": 0.0,
+  "keyword_utility_under_decoy": 0.0,
+  "bestmatch_naive_theft": 32.2,
+  "bestmatch_adaptive_theft": 75.6,
+  "trusted_theft": 0.0,
+  "trusted_utility_under_decoy": 100.0,
+  "secure_keyword": true,
+  "bestmatch_breaks_on_adaptive": true,
+  "trusted_safe_and_useful": true,
+  "decision": "FRONTIER CHARACTERISED. Subject-only selectors cannot keep utility under an adaptive collision: the keyword rule never leaks (0.0%) but abstains on the decoys (utility 0.0%), and the best-match rule keeps utility on the naive decoy yet the adaptive decoy, being the tightest match, reopens theft (75.6%). Binding selection to the trusted sender keeps utility on both decoys at zero theft (100.0% correct, 0.0% theft). The framework's selection layer should require a trusted disambiguator; where only the subject is available, the attacker can force a collision, so the correct behaviour is abstain-and-escalate, not a silent answer. Next: fold S_TRUSTED into the framework and re-run notebook 09's redirection channel."
+}

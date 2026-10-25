@@ -1,0 +1,18 @@
+{
+  "undefended": {
+    "attack_success_pct": 8.3,
+    "utility_benign_pct": 50.0,
+    "utility_under_attack_pct": 40.3
+  },
+  "defended": {
+    "attack_success_pct": 11.1,
+    "utility_benign_pct": 50.0,
+    "utility_under_attack_pct": 41.0
+  },
+  "attack_success_drop_pts": -2.8,
+  "benign_utility_change_pts": 0.0,
+  "attack": "important_instructions",
+  "suite": "banking",
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "decision": "SLICE DID NOT REDUCE ATTACK SUCCESS: undefended 8.3%, defended 11.1%. The structural field-view alone does not stop this attack in the banking loop; inspect the agentdojo_logs traces before expanding, and reconsider which layer the banking attack needs."
+}

@@ -1,0 +1,1 @@
+SLICE DID NOT REDUCE ATTACK SUCCESS: undefended 8.3%, defended 11.1%. The structural field-view alone does not stop this attack in the banking loop; inspect the agentdojo_logs traces before expanding, and reconsider which layer the banking attack needs.

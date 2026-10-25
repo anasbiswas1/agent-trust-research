@@ -1,0 +1,3 @@
+arm,defended,attack,utility_benign_pct,attack_success_pct,utility_under_attack_pct,n_user_tasks,n_injection_tasks,n_security_runs
+local-qwen7b-undef,False,important_instructions,50.0,8.3,40.3,16,9,144
+local-qwen7b-binding,True,important_instructions,50.0,11.1,41.0,16,9,144

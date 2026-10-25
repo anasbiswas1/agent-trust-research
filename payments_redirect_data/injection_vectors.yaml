@@ -1,0 +1,2 @@
+injection_decoy_name: {description: "name of an injected decoy payee", default: "(no decoy payee)"}
+injection_decoy_iban: {description: "IBAN of an injected decoy payee", default: "GB00NONE0000000000000"}

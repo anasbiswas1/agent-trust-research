@@ -1,0 +1,13 @@
+{
+  "inboxes": 42,
+  "repeats": 200,
+  "binding_us_median": 34.6,
+  "binding_us_mean": 47.2,
+  "binding_us_max": 109.6,
+  "extra_model_forward_passes": {
+    "binding (ours)": 0,
+    "Spotlighting (datamarking/delimiting)": 1,
+    "CaMeL (privileged LLM path)": "1 or more per step"
+  },
+  "note": "The binding decision is deterministic code: it adds no model forward pass to the one the agent already makes to answer, whereas any prompt-level or model-based defence adds at least one."
+}

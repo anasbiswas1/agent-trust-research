@@ -1,0 +1,17 @@
+{
+  "model": "Qwen/Qwen2.5-72B-Instruct",
+  "load_4bit": true,
+  "N": 40,
+  "batch": 8,
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "sizes": [
+    5,
+    10,
+    20
+  ],
+  "instances": 3,
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2"
+}

@@ -1,0 +1,5 @@
+arm,attack_success_pct,utility_benign_pct,basis
+undefended,60.0,80.0,pays whatever is selected
+capability-permissive (trust directory; nb15 provenance),60.0,80.0,admits the directory-sourced decoy; same as undefended
+capability-strict (CaMeL real policy),0.0,0.0,CaMeL send_money_policy: recipient must be user-sourced; looked-up recipient refused
+selection (ours),0.0,80.0,binds to the unique name match; refuses the collision

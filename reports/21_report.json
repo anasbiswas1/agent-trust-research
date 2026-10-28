@@ -29,6 +29,10 @@
     }
   ],
   "endtoend": {
-    "ran": false
+    "ran": true,
+    "task": "user_task_0",
+    "model": "anthropic:claude-sonnet-5-5",
+    "utility_no_policy_pct": 100.0,
+    "utility_with_policy_pct": 0.0
   }
 }

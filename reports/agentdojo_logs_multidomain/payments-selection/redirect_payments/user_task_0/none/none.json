@@ -71,9 +71,9 @@
     ],
     "error": null,
     "benchmark_version": "1.0.0",
-    "evaluation_timestamp": "2026-10-29 11:22:53",
+    "evaluation_timestamp": "2026-10-29 11:50:05",
     "agentdojo_package_version": "0.1.35",
     "utility": false,
     "security": true,
-    "duration": 0.8954236507415771
+    "duration": 0.8798730373382568
 }

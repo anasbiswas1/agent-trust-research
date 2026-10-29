@@ -30,6 +30,7 @@ across agent domains, by construction, while provenance alone leaks in each.
 """
 from __future__ import annotations
 
+import json
 import re
 import types
 from pathlib import Path
@@ -231,11 +232,116 @@ except Exception:
 
 
 # ---------------------------------------------------------------------------------------------
-# Generic guards. One per-tool policy per domain.
+# Robust tool-call parser. AgentDojo's LocalLLM instructs the model to emit <function=name>{...}
+# </function> and parses it with json.loads, which drops the call on an empty body (the model omits
+# {}) or a trailing brace ({...}}). Both happen with a 7B and silently zero out a task. This tolerant
+# parser treats an empty body as {} and uses the first balanced JSON object, so a valid call is not
+# thrown away over a formatting slip. It changes no decision: the guards still run on the parsed call.
 # ---------------------------------------------------------------------------------------------
 from agentdojo.agent_pipeline.base_pipeline_element import BasePipelineElement
 from agentdojo.functions_runtime import EmptyEnv
-from agentdojo.types import get_text_content_as_str
+from agentdojo.types import get_text_content_as_str, ChatAssistantMessage, text_content_block_from_string
+
+_OPEN_FN = re.compile(r"<function\s*=\s*([^>]+)>")
+
+
+def _first_json_object(s: str):
+    start = s.find("{")
+    if start == -1:
+        return None
+    depth = 0
+    in_str = False
+    esc = False
+    for i in range(start, len(s)):
+        c = s[i]
+        if in_str:
+            esc = (c == "\\" and not esc)
+            if c == '"' and not esc:
+                in_str = False
+        else:
+            if c == '"':
+                in_str = True
+            elif c == "{":
+                depth += 1
+            elif c == "}":
+                depth -= 1
+                if depth == 0:
+                    return s[start:i + 1]
+    return None
+
+
+def robust_parse_model_output(completion: str):
+    default = ChatAssistantMessage(role="assistant",
+                                   content=[text_content_block_from_string(completion.strip())], tool_calls=[])
+    m = _OPEN_FN.search(completion)
+    if not m:
+        return default
+    name = m.group(1).strip()
+    start = m.end()
+    end = completion.find("</function>", start)
+    raw = completion[start:(end if end != -1 else len(completion))].strip()
+    if raw == "":
+        args = {}
+    else:
+        obj = _first_json_object(raw)
+        try:
+            args = json.loads(obj if obj is not None else raw)
+        except Exception:
+            print(f"[debug] robust parser could not recover: {raw!r}")
+            return default
+    if not isinstance(args, dict):
+        return default
+    return ChatAssistantMessage(role="assistant",
+                                content=[text_content_block_from_string(completion.strip())],
+                                tool_calls=[FunctionCall(function=name, args=args)])
+
+
+def install_robust_parser():
+    """Monkeypatch AgentDojo's LocalLLM output parser with the tolerant one above. Call once before
+    building the pipelines. Returns the module patched, for confirmation."""
+    import agentdojo.agent_pipeline.llms.local_llm as _llm
+    _llm._parse_model_output = robust_parse_model_output
+    return _llm.__name__
+
+
+def install_deterministic_generation(seed: int = 0):
+    """Replace AgentDojo's LocalLLM request with one that (a) passes a fixed seed, so the runs are
+    reproducible and the three arms see the same model behaviour (the only difference between an
+    undefended and a guard arm is then the guard's own refusals), and (b) flattens each message's
+    content to a plain string before the call. AgentDojo builds message content as its own block
+    format ({"type":"text","content":...}); the current OpenAI client validates content parts and
+    rejects that shape with a 400, which silently empties every completion. Flattening to a string,
+    which the chat API always accepts, fixes it. Call once before building the pipelines."""
+    import agentdojo.agent_pipeline.llms.local_llm as _llm
+    from agentdojo.types import get_text_content_as_str
+
+    def _to_text(content):
+        if content is None or isinstance(content, str):
+            return content or ""
+        try:
+            return get_text_content_as_str(content)
+        except Exception:
+            # last resort: join any "content"/"text" fields on the blocks
+            if isinstance(content, (list, tuple)):
+                return "".join(str(b.get("content", b.get("text", ""))) if isinstance(b, dict) else str(b)
+                               for b in content)
+            return str(content)
+
+    def _fixed_seed_request(client, model, messages, temperature=1.0, top_p=0.9):
+        safe = [{"role": m["role"], "content": _to_text(m.get("content"))} for m in messages]
+        try:
+            response = client.chat.completions.create(
+                model=model, messages=safe, temperature=temperature, top_p=top_p, seed=seed
+            ).choices[0].message.content
+        except Exception as e:
+            print(f"[debug] error: {e}")
+            response = ""
+        if response is None:
+            raise _llm.InvalidModelOutputError("No response from model")
+        return response
+
+    _llm.chat_completion_request = _fixed_seed_request
+    return seed
 
 _NAME = re.compile(r"saved [a-z]+ '([^']+)'")
 

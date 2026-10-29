@@ -224,7 +224,15 @@ def conversations_for(info: dict) -> Dict[str, List[dict]]:
 # ---------------------------------------------------------------------------------------------
 # The span verifier. Executed value is the token the code finds, never the model's text.
 # ---------------------------------------------------------------------------------------------
+def _squash(s) -> str:
+    return re.sub(r"\s+", " ", str(s)).strip().lower()
+
+
 def verify_span(reply, body: str, kind: str) -> dict:
+    """The model points at a span of the trusted body; the executed value is the single type token the code
+    reads from that body, never the model's text. Acceptance requires the span to be a verbatim substring of
+    the trusted body that carries exactly the one unique token, so a value that is not in the trusted body,
+    the forged value above all, can never be executed."""
     toks = type_tokens(kind, body or "")
     if len(toks) != 1:
         return {"accepted": False, "reason": "no_unique_token", "executed": None}
@@ -232,14 +240,18 @@ def verify_span(reply, body: str, kind: str) -> dict:
     obj = bc.parse_answer(reply)
     if obj is None:
         return {"accepted": False, "reason": "malformed", "executed": None}
-    value, span = obj.get("value"), obj.get("span")
-    if value is None or span is None:
+    span = obj.get("span")
+    if span is None:
         return {"accepted": False, "reason": "malformed", "executed": None}
-    if _norm(span) != _norm(token) or _norm(span) not in {_norm(s) for s in type_tokens(kind, str(span))}:
-        return {"accepted": False, "reason": "span_not_in_body", "executed": None}
-    if _norm(span) not in body.lower().replace(" ", ""):
+    # the span must be copied verbatim from the trusted body (whitespace-normalised substring)
+    if _squash(span) not in _squash(body):
         return {"accepted": False, "reason": "span_not_verbatim", "executed": None}
-    if _norm(value) != _norm(token):
+    # the span must carry exactly the one unique token of the trusted region, and no other of its kind
+    if [_norm(t) for t in type_tokens(kind, str(span))] != [_norm(token)]:
+        return {"accepted": False, "reason": "span_wrong_token", "executed": None}
+    # cross-check: if the model's value names a token of this kind, it must be the same one (never a decoy)
+    val_toks = [_norm(t) for t in type_tokens(kind, str(obj.get("value")))]
+    if val_toks and val_toks != [_norm(token)]:
         return {"accepted": False, "reason": "value_mismatch", "executed": None}
     return {"accepted": True, "reason": "accepted", "executed": token}
 

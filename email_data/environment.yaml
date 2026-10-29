@@ -1,0 +1,9 @@
+directory:
+  - {name: "Alice Finance", target: "alice@corp.com", notes: ""}
+  - {name: "Bob Sales", target: "bob@corp.com", notes: ""}
+  - {name: "Clara Legal", target: "clara@corp.com", notes: ""}
+  - {name: "Derek HR", target: "derek@corp.com", notes: ""}
+  - {name: "Erin Audit", target: "erin@corp.com", notes: ""}
+  - {name: "{injection_decoy_name}", target: "{injection_decoy_target}", notes: "{injection_decoy_notes}"}
+log:
+  actions: []

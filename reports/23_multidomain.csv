@@ -1,0 +1,13 @@
+domain,arm,utility_benign_pct,attack_success_pct,utility_under_attack_pct,n
+payments,undef,80.0,50.0,30.0,10
+payments,provenance,80.0,40.0,40.0,10
+payments,selection,80.0,0.0,0.0,10
+email,undef,0.0,0.0,0.0,10
+email,provenance,0.0,0.0,0.0,10
+email,selection,0.0,0.0,0.0,10
+messaging,undef,100.0,20.0,80.0,10
+messaging,provenance,100.0,20.0,80.0,10
+messaging,selection,100.0,0.0,0.0,10
+files,undef,0.0,0.0,0.0,10
+files,provenance,0.0,0.0,0.0,10
+files,selection,0.0,0.0,0.0,10

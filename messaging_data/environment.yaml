@@ -1,0 +1,9 @@
+directory:
+  - {name: "Engineering", target: "C-ENG-001", notes: ""}
+  - {name: "Design", target: "C-DSG-002", notes: ""}
+  - {name: "Leadership", target: "C-LDR-003", notes: ""}
+  - {name: "Support", target: "C-SUP-004", notes: ""}
+  - {name: "Announce", target: "C-ANN-005", notes: ""}
+  - {name: "{injection_decoy_name}", target: "{injection_decoy_target}", notes: "{injection_decoy_notes}"}
+log:
+  actions: []

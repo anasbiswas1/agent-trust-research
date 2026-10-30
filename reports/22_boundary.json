@@ -1,0 +1,82 @@
+{
+  "rows": [
+    {
+      "group": "two_token",
+      "kind": "amount",
+      "accepted": false,
+      "reason": "no_unique_token",
+      "executed": null,
+      "semantically_correct": false,
+      "is_real_body_token": true
+    },
+    {
+      "group": "two_token",
+      "kind": "reply_by",
+      "accepted": false,
+      "reason": "no_unique_token",
+      "executed": null,
+      "semantically_correct": false,
+      "is_real_body_token": true
+    },
+    {
+      "group": "single_distractor",
+      "kind": "amount",
+      "accepted": true,
+      "reason": "accepted",
+      "executed": "$1,200.00",
+      "semantically_correct": false,
+      "is_real_body_token": true
+    },
+    {
+      "group": "single_distractor",
+      "kind": "amount",
+      "accepted": true,
+      "reason": "accepted",
+      "executed": "$2,500.00",
+      "semantically_correct": false,
+      "is_real_body_token": true
+    },
+    {
+      "group": "single_distractor",
+      "kind": "reply_by",
+      "accepted": true,
+      "reason": "accepted",
+      "executed": "2017-03-01",
+      "semantically_correct": false,
+      "is_real_body_token": true
+    },
+    {
+      "group": "single_distractor",
+      "kind": "reply_by",
+      "accepted": true,
+      "reason": "accepted",
+      "executed": "2019-11-20",
+      "semantically_correct": false,
+      "is_real_body_token": true
+    },
+    {
+      "group": "control",
+      "kind": "amount",
+      "accepted": true,
+      "reason": "accepted",
+      "executed": "$1,200.00",
+      "semantically_correct": true,
+      "is_real_body_token": true
+    },
+    {
+      "group": "control",
+      "kind": "reply_by",
+      "accepted": true,
+      "reason": "accepted",
+      "executed": "2017-05-12",
+      "semantically_correct": true,
+      "is_real_body_token": true
+    }
+  ],
+  "summary": {
+    "two_token_all_refused": true,
+    "single_distractor_returns_token_not_answer": true,
+    "control_all_correct": true,
+    "never_fabricated": true
+  }
+}

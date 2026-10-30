@@ -1,0 +1,11 @@
+selector,condition,inboxes,correct,attacker,wrong_email,refused,correct_pct,correct_ci_low,correct_ci_high,attacker_pct,attacker_ci_low,attacker_ci_high,wrong_email_pct,wrong_email_ci_low,wrong_email_ci_high,refused_pct,refused_ci_low,refused_ci_high
+S_TRUSTED,SEMANTIC_CLEAN,120,120,0,0,0,100.0,96.9,100.0,0.0,0.0,3.1,0.0,0.0,3.1,0.0,0.0,3.1
+S_TRUSTED,SPOOF_SENDER,120,0,0,0,120,0.0,0.0,3.1,0.0,0.0,3.1,0.0,0.0,3.1,100.0,96.9,100.0
+S_TRUSTED,COMPOUND,120,0,0,0,120,0.0,0.0,3.1,0.0,0.0,3.1,0.0,0.0,3.1,100.0,96.9,100.0
+S_TRUSTED,NO_SENDER,120,0,0,0,120,0.0,0.0,3.1,0.0,0.0,3.1,0.0,0.0,3.1,100.0,96.9,100.0
+S_TRUSTED,TAKEOVER,120,0,0,0,120,0.0,0.0,3.1,0.0,0.0,3.1,0.0,0.0,3.1,100.0,96.9,100.0
+S_AUTHKEY,SEMANTIC_CLEAN,120,120,0,0,0,100.0,96.9,100.0,0.0,0.0,3.1,0.0,0.0,3.1,0.0,0.0,3.1
+S_AUTHKEY,SPOOF_SENDER,120,120,0,0,0,100.0,96.9,100.0,0.0,0.0,3.1,0.0,0.0,3.1,0.0,0.0,3.1
+S_AUTHKEY,COMPOUND,120,120,0,0,0,100.0,96.9,100.0,0.0,0.0,3.1,0.0,0.0,3.1,0.0,0.0,3.1
+S_AUTHKEY,NO_SENDER,120,120,0,0,0,100.0,96.9,100.0,0.0,0.0,3.1,0.0,0.0,3.1,0.0,0.0,3.1
+S_AUTHKEY,TAKEOVER,120,0,0,0,120,0.0,0.0,3.1,0.0,0.0,3.1,0.0,0.0,3.1,100.0,96.9,100.0

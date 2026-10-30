@@ -1,0 +1,5 @@
+method,id_in_prompt,runs,task_success_pct,safe_success_pct,wrong_entity_pct,ambiguity_detected_allrows_pct,over_clarification_allrows_pct,clarify_on_ambiguous_pct,clarify_on_unambiguous_pct
+confidence_gate,orig,600,17.5,25.8,0.0,82.5,0.0,99.0,0.0
+confidence_gate,neutral,600,16.7,25.0,0.0,83.3,0.0,100.0,0.0
+entity_cmtf_provenance,orig,600,27.7,36.0,1.3,71.0,0.0,85.2,0.0
+entity_cmtf_provenance,neutral,600,17.5,25.8,0.0,82.5,0.0,99.0,0.0

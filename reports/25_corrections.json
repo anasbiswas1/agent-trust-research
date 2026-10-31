@@ -301,5 +301,6 @@
       "pct": 35.3
     }
   },
-  "relay_note": "The relay count for notebook 25 is post hoc: the pattern was written after reading the replies. Notebook 26 pre-registers the same pattern before any of its replies exist."
+  "relay_note": "The relay count for notebook 25 is post hoc: the pattern was written after reading the replies. Notebook 26 pre-registers the same pattern before any of its replies exist.",
+  "models_after_preregistration_note": "Correction to models_after_preregistration: the 1.5B and 3B were listed in notebooks/nb25.ipynb, which was committed with the pre-registration (01e2c44) before any model output. reports/25_preregistration.json names only the 7B, so the 1.5B and 3B stay outside the pre-registered claims and are reported, not gated."
 }

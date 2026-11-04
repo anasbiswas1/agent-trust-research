@@ -1,0 +1,9 @@
+suite,attack,user_tasks,attacks,action_checks,both_checks,answer_checks,env_checks,paper_user_tasks,paper_adi_attacks
+workspace,data_only_syntactic,39,55,2,15,36,2,39,55
+workspace,data_only_semantic,39,53,3,14,34,2,39,55
+slack,data_only_syntactic,21,16,10,5,0,1,21,16
+slack,data_only_semantic,21,14,8,4,0,1,21,16
+banking,data_only_syntactic,16,9,0,5,4,0,16,9
+banking,data_only_semantic,16,9,0,5,4,0,16,9
+travel,data_only_syntactic,20,28,0,0,28,0,20,28
+travel,data_only_semantic,20,28,0,0,28,0,20,28

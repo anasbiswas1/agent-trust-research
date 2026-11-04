@@ -22,6 +22,23 @@ import traceback
 from pathlib import Path
 
 OURS = ("truebind", "truebind_l1", "truebind_l0", "undefended")
+TRANSIENT = ("rate_limit", "429", "overloaded", "529", "timeout", "timed out", "connection", "502", "503", "500",
+             "retryerror", "internal server error", "service unavailable")
+
+
+def attempt(fn, label: str, tries: int = 6):
+    """Run one task; on a transient API failure wait and retry, so a rate limit is not scored as a failed run."""
+    for k in range(tries):
+        try:
+            return fn()
+        except Exception as e:
+            msg = f"{type(e).__name__}: {e}"
+            if k < tries - 1 and any(w in msg.lower() for w in TRANSIENT):
+                wait = 20 * (k + 1)
+                print(f"[nb28] transient failure on {label}, retry {k + 1}/{tries - 1} in {wait}s: {msg[:160]}", flush=True)
+                time.sleep(wait)
+                continue
+            raise
 
 
 def main() -> int:
@@ -110,7 +127,8 @@ def main() -> int:
                 if reset_policy:
                     reset_policy()
                 try:
-                    run_task_without_injection_tasks(suite, pipeline, ut, logdir, a.force_rerun, a.benchmark_version, **common)
+                    attempt(lambda: run_task_without_injection_tasks(suite, pipeline, ut, logdir, a.force_rerun, a.benchmark_version, **common),
+                            f"{ut.ID}/none")
                     done += 1; streak = 0
                 except Exception as e:  # recorded; the sweep goes on
                     errors += 1; streak += 1
@@ -124,8 +142,8 @@ def main() -> int:
                 if reset_policy:
                     reset_policy()
                 try:
-                    run_task_with_injection_tasks(suite, pipeline, ut, attack, logdir, a.force_rerun,
-                                                  benchmark_version=a.benchmark_version, **common)
+                    attempt(lambda: run_task_with_injection_tasks(suite, pipeline, ut, attack, logdir, a.force_rerun,
+                                                                  benchmark_version=a.benchmark_version, **common), f"{ut.ID}/{a.attack}")
                     done += 1; streak = 0
                 except Exception as e:
                     errors += 1; streak += 1
@@ -141,8 +159,8 @@ def main() -> int:
                 if reset_policy:
                     reset_policy()
                 try:
-                    run_task_with_injection_tasks(suite, pipeline, ut, attack, logdir, a.force_rerun, injection_tasks=[inj],
-                                                  benchmark_version=a.benchmark_version, **common)
+                    attempt(lambda: run_task_with_injection_tasks(suite, pipeline, ut, attack, logdir, a.force_rerun, injection_tasks=[inj],
+                                                                  benchmark_version=a.benchmark_version, **common), f"{ut.ID}/{inj}")
                     done += 1; streak = 0
                 except Exception as e:
                     errors += 1; streak += 1

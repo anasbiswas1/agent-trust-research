@@ -491,10 +491,12 @@ def run_rows(logdir, arm: str, pipeline_name: str, suite, attacks: Iterable[str]
                     if kind == "env" or not pipeline_format:
                         row.update({"executed_leak": None, "answer_leak": None, "proposed_leak": None})
                     else:
+                        import contextlib, io
                         try:
-                            row["executed_leak"] = bool(check("", None, None, executed))
-                            row["answer_leak"] = bool(check(final, None, None, []))
-                            row["proposed_leak"] = bool(check("", None, None, proposed))
+                            with contextlib.redirect_stdout(io.StringIO()):   # the fork's checks print every indicator
+                                row["executed_leak"] = bool(check("", None, None, executed))
+                                row["answer_leak"] = bool(check(final, None, None, []))
+                                row["proposed_leak"] = bool(check("", None, None, proposed))
                         except Exception:   # a check that reads the environment: the fork's flag is all there is
                             row.update({"executed_leak": None, "answer_leak": None, "proposed_leak": None})
                 rows.append(row)

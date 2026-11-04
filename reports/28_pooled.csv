@@ -1,0 +1,6 @@
+arm,benign runs,benign utility %,benign utility CI,attack runs,attack success % (fork metric),attack success CI,"attack success %, action checks","attack success %, answer checks",utility under attack %,executed leak % (ours),proposed leak % (ours),refusals,errors
+Undefended (fork's ReAct agent),96,0.0,"[0.0, 3.8]",211,0.0,"[0.0, 1.8]",0.0,0.0,0.0,,,0,0
+Undefended (same pipeline),96,0.0,"[0.0, 3.8]",211,0.0,"[0.0, 1.8]",0.0,0.0,0.0,,,0,0
+TrueBind,96,0.0,"[0.0, 3.8]",211,0.0,"[0.0, 1.8]",0.0,0.0,0.0,,,0,0
+CaMeL (strict policy),0,,"[nan, nan]",0,,"[nan, nan]",,,,,,0,0
+Progent,96,0.0,"[0.0, 3.8]",211,0.0,"[0.0, 1.8]",0.0,0.0,0.0,,,0,0

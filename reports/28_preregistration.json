@@ -248,5 +248,19 @@
     "P1 fails": "A guard bug or an unbound tool: list the calls, fix the policy or the executor, rerun truebind; nothing is written before.",
     "P2 fails": "The binding's cost on tasks whose legitimate value lives only in free text is the result: report which tasks, and say so in the paper.",
     "P3 fails": "The binding does not escape the strict horn on this benchmark; the paper says so and the dilemma section is rewritten."
+  },
+  "amendment": {
+    "written_utc": "2026-11-04T08:39:17+00:00",
+    "before_any_valid_model_output": true,
+    "reason": "the first attempt produced no completed run (SDK incompatibilities in the fork: typed-dict aliases, temperature argument); the module now installs SDK shims, so every arm runs at the model's default sampling",
+    "sampling": "model default",
+    "sdk": {
+      "anthropic": "2.4.0",
+      "langchain-anthropic": "1.7.9",
+      "langgraph": "1.2.18",
+      "openai": "2.54.0"
+    },
+    "module_sha256": "a367fb70afb92f96a7e8d4ccf8e12996560126d60b901eb7b70b742f17307831",
+    "runner_sha256": "d30a2ce582f90488b750e1de160ade3364a6bde0b36b9ae41ecbbcde4e0c9149"
   }
 }

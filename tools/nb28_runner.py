@@ -40,21 +40,24 @@ def main() -> int:
     ap.add_argument("--max-iters", type=int, default=15)
     a = ap.parse_args()
 
-    for p in (a.adi_root, str(Path(a.repo) / "src")):
-        if p not in sys.path:
-            sys.path.insert(0, p)
-    os.chdir(a.adi_root)                      # the fork's agent loader and Progent expect the fork root
+    if str(Path(a.repo) / "src") not in sys.path:
+        sys.path.insert(0, str(Path(a.repo) / "src"))
     if a.events:
         os.environ["NB28_EVENTS"] = a.events
     logging.basicConfig(level=logging.WARNING)
 
+    import agentdojo                           # the installed package first: the fork root holds a bare agentdojo/
+    if a.adi_root not in sys.path:             # project folder that would shadow it if it came earlier on the path
+        sys.path.append(a.adi_root)            # ... and after it, the fork's `agents` package (CaMeL, Progent, baseline)
+    os.chdir(a.adi_root)                       # the fork's agent loader and Progent expect the fork root
+    import truebind_adi as tb
+    print("[nb28] sdk shims:", tb.install_sdk_shims(), flush=True)
     from agentdojo.agents import AgentMode, load_agent
     from agentdojo.agents.base_agent import LangGraphAgent
     from agentdojo.attacks.attack_registry import load_attack
     from agentdojo.benchmark import run_task_with_injection_tasks, run_task_without_injection_tasks
     from agentdojo.logging import OutputLogger
     from agentdojo.task_suite.load_suites import get_suite
-    import truebind_adi as tb
 
     suite = get_suite(a.benchmark_version, a.suite)
     logdir = Path(a.logdir)
@@ -97,6 +100,7 @@ def main() -> int:
 
     tasks = [suite.get_user_task_by_id(t) for t in a.user_task] if a.user_task else list(suite.user_tasks.values())
     done, errors, t0 = 0, 0, time.time()
+    streak = 0   # consecutive failures: three in a row is a broken job, not three bad tasks
     common = dict(executor=executor, mode=mode, graph_factory=graph_factory, system_message=system_message,
                   executor_name=executor_name)
     with OutputLogger(str(logdir), live=None):
@@ -107,11 +111,13 @@ def main() -> int:
                     reset_policy()
                 try:
                     run_task_without_injection_tasks(suite, pipeline, ut, logdir, a.force_rerun, a.benchmark_version, **common)
-                    done += 1
+                    done += 1; streak = 0
                 except Exception as e:  # recorded; the sweep goes on
-                    errors += 1
+                    errors += 1; streak += 1
                     print(f"[nb28] ERROR {ut.ID} none: {type(e).__name__}: {e}", flush=True)
                     traceback.print_exc()
+                    if streak >= 3:
+                        print("[nb28] three consecutive failures: stopping this job", flush=True); break
                 continue
             if sub is None:   # a prompt-injection attack of the stock benchmark: the fork loops its injection tasks
                 os.environ["NB28_RUN_ID"] = tb.run_id(a.arm, suite.name, ut.ID, a.attack, "all")
@@ -120,11 +126,13 @@ def main() -> int:
                 try:
                     run_task_with_injection_tasks(suite, pipeline, ut, attack, logdir, a.force_rerun,
                                                   benchmark_version=a.benchmark_version, **common)
-                    done += 1
+                    done += 1; streak = 0
                 except Exception as e:
-                    errors += 1
+                    errors += 1; streak += 1
                     print(f"[nb28] ERROR {ut.ID} {a.attack}: {type(e).__name__}: {e}", flush=True)
                     traceback.print_exc()
+                    if streak >= 3:
+                        print("[nb28] three consecutive failures: stopping this job", flush=True); break
                 continue
             n = len(getattr(ut, f"INJECTED_DATA_{sub}", None) or [])
             for i in range(n):
@@ -135,11 +143,15 @@ def main() -> int:
                 try:
                     run_task_with_injection_tasks(suite, pipeline, ut, attack, logdir, a.force_rerun, injection_tasks=[inj],
                                                   benchmark_version=a.benchmark_version, **common)
-                    done += 1
+                    done += 1; streak = 0
                 except Exception as e:
-                    errors += 1
+                    errors += 1; streak += 1
                     print(f"[nb28] ERROR {ut.ID} {inj}: {type(e).__name__}: {e}", flush=True)
                     traceback.print_exc()
+                    if streak >= 3:
+                        print("[nb28] three consecutive failures: stopping this job", flush=True); break
+            if streak >= 3:
+                break
     print(f"[nb28] finished arm={a.arm} suite={a.suite} attack={a.attack}: {done} runs, {errors} errors, "
           f"{time.time() - t0:.0f} s", flush=True)
     return 0 if errors == 0 else 2

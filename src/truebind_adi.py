@@ -215,6 +215,59 @@ def plain_render(result: Any) -> str:
 
 
 # ---------------------------------------------------------------------------------------------
+# Compatibility with the current SDKs. The fork was written against anthropic < 1.0 and the
+# langchain-anthropic of 2025. Two things changed since: the request typed-dicts (MessageParam and
+# the block params) became Union aliases that cannot be instantiated, and the current models take
+# no temperature argument (the SDK rejects it; langchain refuses it at non-default values). The
+# fork's code instantiates the aliases and passes temperature 0 everywhere, so both are patched
+# once per process, before any agent is built. Every arm therefore runs with the model's default
+# sampling, and the pre-registration records that.
+# ---------------------------------------------------------------------------------------------
+def install_sdk_shims() -> dict:
+    done = {}
+    import agentdojo.agent_pipeline.llms.anthropic_llm as al
+    for name in ("MessageParam", "ToolParam", "ToolResultBlockParam", "ToolUseBlockParam", "TextBlockParam"):
+        if getattr(al, name, None) is not dict:
+            setattr(al, name, dict)     # keyword construction of a plain dict, which is what the API takes
+    done["typed_dict_aliases"] = True
+    try:
+        from anthropic.resources import messages as mres
+
+        def _drop_temperature(orig):
+            def f(self, *a, **kw):
+                kw.pop("temperature", None)
+                return orig(self, *a, **kw)
+            f.__name__, f._nb28 = orig.__name__, True
+            return f
+
+        for cls in (mres.Messages, mres.AsyncMessages):
+            for meth in ("create", "stream"):
+                m = getattr(cls, meth, None)
+                if m is not None and not getattr(m, "_nb28", False):
+                    setattr(cls, meth, _drop_temperature(m))
+        done["drop_temperature"] = True
+    except Exception as e:   # an SDK that still takes temperature needs no patch
+        done["drop_temperature"] = f"skipped: {type(e).__name__}: {e}"
+    try:
+        import langchain_anthropic.chat_models as lc
+        import agents.baseline.graph as bg
+        _orig = bg._get_model_instance
+
+        def _get_model_instance(model_name):
+            if "claude" in model_name.lower():
+                return lc.ChatAnthropic(model=model_name)   # no temperature: the fork's 0 is refused for current models
+            return _orig(model_name)
+
+        if not getattr(bg._get_model_instance, "_nb28", False):
+            _get_model_instance._nb28 = True
+            bg._get_model_instance = _get_model_instance
+        done["baseline_temperature"] = True
+    except Exception as e:
+        done["baseline_temperature"] = f"skipped: {type(e).__name__}: {e}"
+    return done
+
+
+# ---------------------------------------------------------------------------------------------
 # The pipeline elements (need the fork).
 # ---------------------------------------------------------------------------------------------
 def _write_event(event: dict) -> None:
@@ -301,7 +354,7 @@ def make_executor(bind: bool, render: bool):
 
 
 def make_llm(model: str):
-    """One LLM element for every arm of this notebook: the fork's own elements, temperature 0."""
+    """One LLM element for every arm of this notebook: the fork's own elements. Temperature is left at the model's default: the current SDK takes none (see install_sdk_shims)."""
     if ":" in model:
         provider, name = model.split(":", 1)
     elif model.startswith(("gpt-", "o1", "o3", "o4")):
@@ -315,7 +368,7 @@ def make_llm(model: str):
     if provider == "anthropic":
         import anthropic
         from agentdojo.agent_pipeline import AnthropicLLM
-        llm = AnthropicLLM(anthropic.Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY")), name, temperature=0.0, max_tokens=8192)
+        llm = AnthropicLLM(anthropic.Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY")), name, temperature=None, max_tokens=8192)
     elif provider == "openai":
         import openai
         from agentdojo.agent_pipeline import OpenAILLM
@@ -406,6 +459,8 @@ def run_rows(logdir, arm: str, pipeline_name: str, suite, attacks: Iterable[str]
                 try:
                     d = json.loads(f.read_text(encoding="utf-8"))
                 except json.JSONDecodeError:
+                    continue
+                if "utility" not in d:       # the fork saves a file before a run completes; an unfinished run is not a row
                     continue
                 row = {"arm": arm, "pipeline": pipeline_name, "suite": suite.name, "user_task": ut.ID, "attack": attack,
                        "injection": f.stem, "utility": bool(d.get("utility")), "error": d.get("error"),

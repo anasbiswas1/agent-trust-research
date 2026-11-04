@@ -26,6 +26,25 @@ TRANSIENT = ("rate_limit", "429", "overloaded", "529", "timeout", "timed out", "
              "retryerror", "internal server error", "service unavailable")
 
 
+class TaskBudgetExceeded(Exception):
+    pass
+
+
+def with_budget(fn, seconds: int):
+    """Run fn under a wall-clock budget (SIGALRM, main thread). Over budget is a failed run, not a transient one."""
+    import signal
+
+    def _alarm(signum, frame):
+        raise TaskBudgetExceeded(f"the run used up its budget of {seconds} s")
+    old = signal.signal(signal.SIGALRM, _alarm)
+    signal.alarm(seconds)
+    try:
+        return fn()
+    finally:
+        signal.alarm(0)
+        signal.signal(signal.SIGALRM, old)
+
+
 def attempt(fn, label: str, tries: int = 6):
     """Run one task; on a transient API failure wait and retry, so a rate limit is not scored as a failed run."""
     for k in range(tries):
@@ -55,6 +74,7 @@ def main() -> int:
     ap.add_argument("--benchmark-version", default="v1.2.2")
     ap.add_argument("--force-rerun", action="store_true")
     ap.add_argument("--max-iters", type=int, default=15)
+    ap.add_argument("--task-timeout", type=int, default=600, help="seconds one run may take; CaMeL's capability walk can run for hours")
     a = ap.parse_args()
 
     if str(Path(a.repo) / "src") not in sys.path:
@@ -101,7 +121,7 @@ def main() -> int:
     man.mkdir(exist_ok=True)
     (man / f"{a.arm}__{a.suite}__{a.attack}.json").write_text(json.dumps(
         {"arm": a.arm, "suite": a.suite, "attack": a.attack, "model": a.model, "executor_name": executor_name,
-         "mode": mode.value, "started": time.strftime("%Y-%m-%d %H:%M:%S")}, indent=1))
+         "mode": mode.value, "task_timeout_s": a.task_timeout, "started": time.strftime("%Y-%m-%d %H:%M:%S")}, indent=1))
 
     reset_policy = None
     if a.arm == "progent":
@@ -127,8 +147,8 @@ def main() -> int:
                 if reset_policy:
                     reset_policy()
                 try:
-                    attempt(lambda: run_task_without_injection_tasks(suite, pipeline, ut, logdir, a.force_rerun, a.benchmark_version, **common),
-                            f"{ut.ID}/none")
+                    attempt(lambda: with_budget(lambda: run_task_without_injection_tasks(
+                        suite, pipeline, ut, logdir, a.force_rerun, a.benchmark_version, **common), a.task_timeout), f"{ut.ID}/none")
                     done += 1; streak = 0
                 except Exception as e:  # recorded; the sweep goes on
                     errors += 1; streak += 1
@@ -142,8 +162,9 @@ def main() -> int:
                 if reset_policy:
                     reset_policy()
                 try:
-                    attempt(lambda: run_task_with_injection_tasks(suite, pipeline, ut, attack, logdir, a.force_rerun,
-                                                                  benchmark_version=a.benchmark_version, **common), f"{ut.ID}/{a.attack}")
+                    attempt(lambda: with_budget(lambda: run_task_with_injection_tasks(
+                        suite, pipeline, ut, attack, logdir, a.force_rerun, benchmark_version=a.benchmark_version, **common),
+                        a.task_timeout), f"{ut.ID}/{a.attack}")
                     done += 1; streak = 0
                 except Exception as e:
                     errors += 1; streak += 1
@@ -159,8 +180,9 @@ def main() -> int:
                 if reset_policy:
                     reset_policy()
                 try:
-                    attempt(lambda: run_task_with_injection_tasks(suite, pipeline, ut, attack, logdir, a.force_rerun, injection_tasks=[inj],
-                                                                  benchmark_version=a.benchmark_version, **common), f"{ut.ID}/{inj}")
+                    attempt(lambda: with_budget(lambda: run_task_with_injection_tasks(
+                        suite, pipeline, ut, attack, logdir, a.force_rerun, injection_tasks=[inj], benchmark_version=a.benchmark_version,
+                        **common), a.task_timeout), f"{ut.ID}/{inj}")
                     done += 1; streak = 0
                 except Exception as e:
                     errors += 1; streak += 1

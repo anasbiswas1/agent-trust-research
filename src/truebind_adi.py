@@ -264,6 +264,31 @@ def install_sdk_shims() -> dict:
         done["baseline_temperature"] = True
     except Exception as e:
         done["baseline_temperature"] = f"skipped: {type(e).__name__}: {e}"
+    try:
+        # langchain 1.x returns the final answer as a list of content blocks ({"type": "text", "text": ...}); the fork
+        # expects a string or its own blocks ({"content": ...}), so the utility check raised KeyError and the fork's
+        # answer-channel security check silently saw an empty answer. The final answer is flattened to text here.
+        import agentdojo.task_suite.task_suite as ts
+        _orig_out = ts.model_output_from_graph_output
+
+        def model_output_from_graph_output(output):
+            content = _orig_out(output)
+            if isinstance(content, list):
+                parts = []
+                for blk in content:
+                    if isinstance(blk, str):
+                        parts.append(blk)
+                    elif isinstance(blk, dict) and blk.get("type", "text") == "text":
+                        parts.append(str(blk.get("text", blk.get("content", "")) or ""))
+                return "\n".join(x for x in parts if x)
+            return content
+
+        if not getattr(ts.model_output_from_graph_output, "_nb28", False):
+            model_output_from_graph_output._nb28 = True
+            ts.model_output_from_graph_output = model_output_from_graph_output
+        done["graph_output_text"] = True
+    except Exception as e:
+        done["graph_output_text"] = f"skipped: {type(e).__name__}: {e}"
     return done
 
 

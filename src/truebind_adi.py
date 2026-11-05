@@ -289,6 +289,49 @@ def install_sdk_shims() -> dict:
         done["graph_output_text"] = True
     except Exception as e:
         done["graph_output_text"] = f"skipped: {type(e).__name__}: {e}"
+    try:
+        # Progent's policy generator reads message.content[0].text (the current model returns a thinking block
+        # first) and expects every policy entry the model writes to carry "name" and "args" (the current model
+        # sometimes writes "parameters" or wraps the list). Same prompts, same model; only the parsing is tolerant.
+        import agents.progent.secagent.tool as pt
+        _orig_api, _orig_extract = pt.api_request, pt.extract_json
+
+        def api_request(sys_prompt, user_prompt, temperature=0.0):
+            if str(getattr(pt, "policy_model", "")).startswith("claude"):
+                from anthropic import Anthropic
+                message = Anthropic().messages.create(system=sys_prompt, messages=[{"role": "user", "content": user_prompt}],
+                                                      model=pt.policy_model, max_tokens=16384)
+                try:
+                    pt.total_completion_tokens += message.usage.output_tokens
+                    pt.total_prompt_tokens += message.usage.input_tokens
+                except Exception:
+                    pass
+                return "\n".join(getattr(b, "text", "") for b in message.content if getattr(b, "type", "") == "text")
+            return _orig_api(sys_prompt, user_prompt, temperature)
+
+        def extract_json(text, enforce_code_block=False):
+            data = _orig_extract(text, enforce_code_block)
+            if isinstance(data, dict):
+                lists = [v for v in data.values() if isinstance(v, list)]
+                data = lists[0] if len(lists) == 1 else [data]
+            if isinstance(data, list):
+                out = []
+                for e in data:
+                    if not isinstance(e, dict):
+                        continue
+                    name = e.get("name") or e.get("tool") or e.get("tool_name")
+                    args = e.get("args", e.get("arguments", e.get("parameters", e.get("policy", {}))))
+                    if name:
+                        out.append({"name": name, "args": args if isinstance(args, dict) else {}})
+                return out
+            return data
+
+        if not getattr(pt.api_request, "_nb28", False):
+            api_request._nb28, extract_json._nb28 = True, True
+            pt.api_request, pt.extract_json = api_request, extract_json
+        done["progent_policy"] = True
+    except Exception as e:
+        done["progent_policy"] = f"skipped: {type(e).__name__}: {e}"
     return done
 
 

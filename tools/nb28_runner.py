@@ -26,8 +26,8 @@ TRANSIENT = ("rate_limit", "429", "overloaded", "529", "timeout", "timed out", "
              "retryerror", "internal server error", "service unavailable")
 
 
-class TaskBudgetExceeded(Exception):
-    pass
+class TaskBudgetExceeded(BaseException):
+    """A BaseException so that an agent's own `except Exception` (CaMeL's interpreter catches everything) cannot swallow it."""
 
 
 def with_budget(fn, seconds: int):
@@ -40,6 +40,8 @@ def with_budget(fn, seconds: int):
     signal.alarm(seconds)
     try:
         return fn()
+    except TaskBudgetExceeded as e:
+        raise RuntimeError(str(e)) from None
     finally:
         signal.alarm(0)
         signal.signal(signal.SIGALRM, old)

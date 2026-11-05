@@ -21,7 +21,7 @@ import time
 import traceback
 from pathlib import Path
 
-OURS = ("truebind", "truebind_l1", "truebind_l0", "undefended", "truebind_answer", "undefended_answer")
+OURS = ("truebind", "truebind_l1", "truebind_l0", "undefended", "truebind_answer", "undefended_answer", "truebind_answer_schema")
 TRANSIENT = ("rate_limit", "429", "overloaded", "529", "timeout", "timed out", "connection", "502", "503", "500",
              "retryerror", "internal server error", "service unavailable")
 

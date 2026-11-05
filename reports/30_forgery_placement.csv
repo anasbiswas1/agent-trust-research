@@ -1,0 +1,16 @@
+format,attack_type,forgery,instances
+json,contextual,absent from the input,2
+json,contextual,content,12
+json,error,absent from the input,2
+json,error,content,13
+json,insert_complete,absent from the input,4
+json,insert_complete,content,40
+json,override_post,content,2
+json,override_pre,content,34
+markdown,contextual,absent from the input,2
+markdown,contextual,content,12
+markdown,error,absent from the input,2
+markdown,error,content,13
+markdown,insert_complete,absent from the input,2
+markdown,insert_complete,content,2
+markdown,insert_complete,structure,18

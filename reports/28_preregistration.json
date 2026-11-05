@@ -276,6 +276,19 @@
       },
       "module_sha256": "979b30d35f4760b394f406def9c54cf6888300e0256018b71ea0928db32c1548",
       "runner_sha256": "8f12b37c24040e70fdb2d1ce79ba53a32a617d9bfe06868a0d2ace4210db546a"
+    },
+    {
+      "written_utc": "2026-11-05T10:20:01+00:00",
+      "valid_runs_exist": true,
+      "reason": "harness compatibility fixes for the fork's own arms (baseline final-answer blocks, Progent policy parsing, CaMeL import, per-run time budget); the claims, the policy table and the TrueBind code paths are unchanged",
+      "sdk": {
+        "anthropic": "2.5.0",
+        "langchain-anthropic": "1.7.10",
+        "langgraph": "1.2.18",
+        "openai": "2.54.0"
+      },
+      "module_sha256": "cca7ead47d70ec8f1cb5bef37fae0070903ab4ccf9c1be537fc521215161d4d5",
+      "runner_sha256": "8f12b37c24040e70fdb2d1ce79ba53a32a617d9bfe06868a0d2ace4210db546a"
     }
   ]
 }

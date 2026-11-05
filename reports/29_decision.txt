@@ -1,0 +1,1 @@
+P1 holds: fully covered answer checks 5.0% (n=60) against 25.0% for TrueBind in notebook 28. P2 FAILS: benign utility 64.6% against 84.4%. Partially covered answer checks (a name beside the value) 22.0% (reference 91.5%); uncovered answer checks 47.6% (reference 42.9%); action-only checks 17.4% (reference 13.0%); fork metric 23.7%.

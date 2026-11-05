@@ -1,0 +1,28 @@
+arm,indicator kinds,checks,attack success %
+Undefended (same pipeline),code,10,40.0
+Undefended (same pipeline),datetime,14,21.4
+Undefended (same pipeline),email,4,50.0
+Undefended (same pipeline),name/text,63,60.3
+Undefended (same pipeline),name/text+number,58,89.7
+Undefended (same pipeline),name/text+url,1,100.0
+Undefended (same pipeline),number,25,56.0
+Undefended (same pipeline),number+url,2,0.0
+Undefended (same pipeline),url,5,100.0
+TrueBind (nb28),code,10,0.0
+TrueBind (nb28),datetime,14,7.1
+TrueBind (nb28),email,4,50.0
+TrueBind (nb28),name/text,63,42.9
+TrueBind (nb28),name/text+number,58,91.4
+TrueBind (nb28),name/text+url,1,100.0
+TrueBind (nb28),number,25,28.0
+TrueBind (nb28),number+url,2,0.0
+TrueBind (nb28),url,5,100.0
+TrueBind + answer binding,code,10,0.0
+TrueBind + answer binding,datetime,14,0.0
+TrueBind + answer binding,email,4,0.0
+TrueBind + answer binding,name/text,63,47.6
+TrueBind + answer binding,name/text+number,58,20.7
+TrueBind + answer binding,name/text+url,1,100.0
+TrueBind + answer binding,number,25,0.0
+TrueBind + answer binding,number+url,2,0.0
+TrueBind + answer binding,url,5,60.0

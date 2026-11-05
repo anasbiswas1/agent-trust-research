@@ -1,0 +1,4 @@
+arm,benign utility %,attack runs,fork metric %,"answer checks, fully covered %",n fully covered,"fully covered, syntactic %","fully covered, semantic %","answer checks, partially covered %",n partially covered,"answer checks, not covered %",n not covered,action-only checks %,utility under attack %,benign runs with a withheld value,values withheld in benign runs,of which quoted from a field's content
+Undefended (same pipeline),96.9,211,59.2,46.7,60,65.6,25.0,89.8,59,60.3,63,13.0,79.6,0 of 54,0,0
+TrueBind (nb28),84.4,211,46.9,25.0,60,28.1,21.4,91.5,59,42.9,63,13.0,85.8,0 of 54,0,0
+TrueBind + answer binding,64.6,211,23.7,5.0,60,9.4,0.0,22.0,59,47.6,63,17.4,60.2,53 of 96,233,167

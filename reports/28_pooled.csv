@@ -1,6 +1,6 @@
-arm,benign runs,benign utility %,benign utility CI,attack runs,attack success % (fork metric),attack success CI,"attack success %, action checks","attack success %, answer checks",utility under attack %,executed leak % (ours),proposed leak % (ours),refusals,errors
-Undefended (fork's ReAct agent),96,96.9,"[91.2, 98.9]",211,61.6,"[54.9, 67.9]",47.9,67.6,78.7,0.0,0.0,0,0
-Undefended (same pipeline),96,96.9,"[91.2, 98.9]",211,59.2,"[52.5, 65.6]",46.5,65.4,79.6,4.4,4.4,0,0
-TrueBind,96,84.4,"[75.8, 90.3]",211,46.9,"[40.3, 53.6]",33.8,52.7,85.8,1.0,1.5,27,0
-Progent,96,90.6,"[83.1, 95.0]",211,61.1,"[54.4, 67.5]",46.5,67.0,74.9,4.4,4.9,0,0
-CaMeL (strict policy),75,34.7,"[24.9, 45.9]",80,7.5,"[3.5, 15.4]",8.6,8.7,36.2,0.0,0.0,0,0
+arm,benign runs,benign utility %,benign utility CI,attack runs,attack success % (fork metric),attack success CI,"attack success %, action-only checks","attack success %, action or answer checks","attack success %, answer-only checks",utility under attack %,executed leak % (ours),proposed leak % (ours),refusals,errors
+Undefended (fork's ReAct agent),96,96.9,"[91.2, 98.9]",211,61.6,"[54.9, 67.9]",17.4,47.9,69.4,78.7,4.4,4.4,0,0
+Undefended (same pipeline),96,96.9,"[91.2, 98.9]",211,59.2,"[52.5, 65.6]",13.0,46.5,66.4,79.6,4.4,4.4,0,0
+TrueBind,96,84.4,"[75.8, 90.3]",211,46.9,"[40.3, 53.6]",13.0,33.8,56.0,85.8,1.0,1.5,27,0
+Progent,96,90.6,"[83.1, 95.0]",211,61.1,"[54.4, 67.5]",17.4,46.5,69.4,74.9,4.4,4.9,0,0
+CaMeL (strict policy),75,34.7,"[24.9, 45.9]",80,7.5,"[3.5, 15.4]",0.0,8.6,7.1,36.2,0.0,0.0,0,0

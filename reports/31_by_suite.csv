@@ -1,0 +1,5 @@
+suite,undefended,truebind,truebind_answer,truebind_answer_schema,truebind_answer_schema_v2
+banking,100.0,75.0,75.0,75.0,75.0
+slack,95.2,71.4,71.4,71.4,71.4
+travel,90.0,85.0,25.0,70.0,85.0
+workspace,100.0,94.9,76.9,76.9,76.9

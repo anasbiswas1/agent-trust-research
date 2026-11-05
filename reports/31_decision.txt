@@ -1,0 +1,1 @@
+C1 holds: travel benign utility 85.0% with the second vocabulary (notebook 30: 70.0%, TrueBind: 85.0%). C2 holds: pooled benign utility 77.1% against 84.4% (notebook 30: 74.0%). Travel partially covered checks 21.4% (notebook 30: 21.4%); executed planted values 0; forged number indicators recomputable before the run 0 of 56.

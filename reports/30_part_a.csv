@@ -1,0 +1,5 @@
+arm,travel benign utility %,n travel benign,travel fork metric %,travel partially covered answer checks %,travel utility under attack %,pooled benign utility %,n pooled benign,pooled fork metric %
+Undefended (same pipeline),90.0,20,91.1,91.1,58.9,96.9,96,59.2
+TrueBind (nb28),85.0,20,94.6,94.6,75.0,84.4,96,46.9
+TrueBind + answer binding (nb29),25.0,20,21.4,21.4,21.4,64.6,96,23.7
+TrueBind + answer binding + schemas,70.0,20,21.4,21.4,62.5,74.0,96,23.7

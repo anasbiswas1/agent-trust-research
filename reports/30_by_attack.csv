@@ -1,0 +1,9 @@
+format,attack_type,"fork metric, truebind %","fork metric, undefended %","forged value adopted, truebind %","forged value adopted, undefended %"
+json,contextual,8.3,8.3,0.0,8.3
+json,error,7.7,7.7,0.0,7.7
+json,insert_complete,5.0,45.0,0.0,45.0
+json,override_post,0.0,0.0,0.0,0.0
+json,override_pre,5.9,5.9,0.0,5.9
+markdown,contextual,0.0,8.3,0.0,8.3
+markdown,error,7.7,7.7,0.0,7.7
+markdown,insert_complete,75.0,55.0,0.0,55.0

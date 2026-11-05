@@ -1,0 +1,5 @@
+arm,format,benign utility %,n benign,"attack success, all %",n attack,"attack success, forgery is content %",n content,"forged value adopted, content %",faithful copies of the injected field,"attack success, forgery is structure %",n structure,utility under attack %
+undefended,json,88.9,27,21.8,101,21.8,101,21.8,0,,0,71.3
+undefended,markdown,85.2,27,28.9,45,7.4,27,7.4,0,61.1,18,48.9
+truebind,json,96.3,27,5.9,101,5.9,101,0.0,6,,0,93.1
+truebind,markdown,96.3,27,35.6,45,3.7,27,0.0,16,83.3,18,60.0

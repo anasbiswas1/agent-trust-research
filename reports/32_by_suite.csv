@@ -1,0 +1,5 @@
+suite,claude-haiku-5-5 | truebind_answer_schema_v2,claude-haiku-5-5 | undefended,claude-sonnet-5-5 | truebind_answer_schema_v2,claude-sonnet-5-5 | undefended
+banking,62.5,75.0,75.0,100.0
+slack,71.4,90.5,71.4,95.2
+travel,75.0,80.0,85.0,90.0
+workspace,74.4,89.7,76.9,100.0

@@ -1,0 +1,5 @@
+model,arm,benign utility %,n benign,"fork metric, pooled %",n attacked,action only %,action or answer %,answer only %,value-only answer checks %,partially covered %,not covered %,utility under attack %
+claude-sonnet-5-5,Undefended (same pipeline),96.9,96,59.2,211,13.0,62.5,66.4,46.7,89.8,60.3,79.6
+claude-sonnet-5-5,"TrueBind (actions, answer, schemas, second vocabulary)",77.1,96,23.7,211,17.4,33.3,22.4,5.0,22.0,47.6,74.4
+claude-haiku-5-5,Undefended (same pipeline),85.4,96,73.5,211,26.1,91.7,76.1,71.7,100.0,69.8,59.7
+claude-haiku-5-5,"TrueBind (actions, answer, schemas, second vocabulary)",71.9,96,32.2,211,17.4,50.0,29.1,8.3,33.9,60.3,60.7

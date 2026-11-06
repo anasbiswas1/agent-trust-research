@@ -1,0 +1,53 @@
+{
+  "model": "claude-haiku-5-5",
+  "total": {
+    "calls": 2109,
+    "input_tokens": 105757,
+    "output_tokens": 697651,
+    "cache_creation_input_tokens": 1352542,
+    "cache_read_input_tokens": 11551822,
+    "cost_usd": 0.644
+  },
+  "by_arm": {
+    "undefended": {
+      "calls": 1031,
+      "input_tokens": 52678,
+      "output_tokens": 342426,
+      "cache_creation_input_tokens": 666398,
+      "cache_read_input_tokens": 5368690,
+      "cost_usd": 0.3135
+    },
+    "truebind_answer_schema_v2": {
+      "calls": 1078,
+      "input_tokens": 53079,
+      "output_tokens": 355225,
+      "cache_creation_input_tokens": 686144,
+      "cache_read_input_tokens": 6183132,
+      "cost_usd": 0.3305
+    }
+  },
+  "per_run_mean_usd": {
+    "truebind_answer_schema_v2": 0.00108,
+    "undefended": 0.00102
+  },
+  "per_run_max_usd": {
+    "truebind_answer_schema_v2": 0.0052,
+    "undefended": 0.0034
+  },
+  "prices_usd_per_mtok": {
+    "tier_tokens": 100000,
+    "low": [
+      0.1,
+      0.5,
+      0.125,
+      0.01
+    ],
+    "high": [
+      0.5,
+      2.5,
+      0.625,
+      0.05
+    ]
+  },
+  "cap_usd": 12.0
+}

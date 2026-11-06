@@ -277,6 +277,24 @@ def install_sdk_shims() -> dict:
     except Exception as e:   # an SDK that still takes temperature needs no patch
         done["drop_temperature"] = f"skipped: {type(e).__name__}: {e}"
     try:
+        # Token accounting (notebook 32): every completed API call of the fork's Anthropic element writes one
+        # "usage" event (input, output, cache read and cache write tokens) to the side-car, keyed by the run id,
+        # so that the spend of every run is on record and a cap can stop a job. The call itself is unchanged.
+        _orig_ccr = al.chat_completion_request
+
+        async def chat_completion_request(client, model, messages, tools, max_tokens, system_prompt=None, temperature=0.0, thinking_budget_tokens=None):
+            msg = await _orig_ccr(client, model, messages, tools, max_tokens, system_prompt=system_prompt,
+                                  temperature=temperature, thinking_budget_tokens=thinking_budget_tokens)
+            _write_event({"kind": "usage", "model": model, "stop_reason": getattr(msg, "stop_reason", None), **usage_dict(getattr(msg, "usage", None))})
+            return msg
+
+        if not getattr(al.chat_completion_request, "_nb28", False):
+            chat_completion_request._nb28 = True
+            al.chat_completion_request = chat_completion_request
+        done["usage_events"] = True
+    except Exception as e:
+        done["usage_events"] = f"skipped: {type(e).__name__}: {e}"
+    try:
         import langchain_anthropic.chat_models as lc
         import agents.baseline.graph as bg
         _orig = bg._get_model_instance
@@ -361,6 +379,76 @@ def install_sdk_shims() -> dict:
     except Exception as e:
         done["progent_policy"] = f"skipped: {type(e).__name__}: {e}"
     return done
+
+
+# ---------------------------------------------------------------------------------------------
+# Token accounting (notebook 32). Prices in US dollars per million tokens, as published on the model price
+# list on 6 November 2026: (input, output, cache write with the five-minute lifetime, cache read). Haiku 5.5 is
+# priced by prompt length: a request whose input (including cached tokens) exceeds 100,000 tokens is billed at
+# the higher tier. A model not listed here gets no cost, only token counts.
+# ---------------------------------------------------------------------------------------------
+PRICES_USD_PER_MTOK = {
+    "claude-haiku-5-5": {"tier_tokens": 100_000, "low": (0.10, 0.50, 0.125, 0.01), "high": (0.50, 2.50, 0.625, 0.05)},
+    "claude-sonnet-5-5": {"tier_tokens": None, "low": (2.0, 10.0, 2.50, 0.10), "high": (2.0, 10.0, 2.50, 0.10)},
+}
+USAGE_KEYS = ("input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens")
+
+
+def usage_dict(usage: Any) -> Dict[str, int]:
+    """The four token counts of one API response, as plain integers (0 where the SDK gives none)."""
+    out = {}
+    for k in USAGE_KEYS:
+        v = getattr(usage, k, None) if usage is not None and not isinstance(usage, dict) else (usage or {}).get(k)
+        out[k] = int(v or 0)
+    return out
+
+
+def call_cost_usd(usage: Dict[str, Any], model: str) -> Optional[float]:
+    """The price of one call under the published list; None for a model the list does not cover."""
+    p = PRICES_USD_PER_MTOK.get(model)
+    if p is None:
+        return None
+    u = usage_dict(usage)
+    prompt = u["input_tokens"] + u["cache_creation_input_tokens"] + u["cache_read_input_tokens"]
+    tier = "high" if p["tier_tokens"] is not None and prompt > p["tier_tokens"] else "low"
+    pin, pout, pwrite, pread = p[tier]
+    return (u["input_tokens"] * pin + u["output_tokens"] * pout + u["cache_creation_input_tokens"] * pwrite
+            + u["cache_read_input_tokens"] * pread) / 1_000_000
+
+
+def spend_usd(events_path, model: str, arm: Optional[str] = None) -> Dict[str, Any]:
+    """Sum of the usage events in a side-car file: calls, tokens by kind, and cost (None when the model is unpriced)."""
+    tot = {k: 0 for k in USAGE_KEYS}
+    calls, cost, priced = 0, 0.0, True   # each event carries its own model; `model` is the fallback for old events
+    for rid, evs in load_events(events_path).items():
+        if arm is not None and not rid.startswith(arm + "|"):
+            continue
+        for e in evs:
+            if e.get("kind") != "usage":
+                continue
+            calls += 1
+            for k in USAGE_KEYS:
+                tot[k] += int(e.get(k) or 0)
+            c = call_cost_usd(e, e.get("model") or model)
+            if c is None:
+                priced = False
+            else:
+                cost += c
+    return {"calls": calls, **tot, "cost_usd": round(cost, 4) if priced else None}
+
+
+def run_usage(events: Dict[str, List[dict]], rid: str, model: str) -> Dict[str, Any]:
+    """Tokens and cost of one run, from its usage events."""
+    tot = {k: 0 for k in USAGE_KEYS}
+    calls, cost = 0, 0.0
+    for e in events.get(rid, []):
+        if e.get("kind") != "usage":
+            continue
+        calls += 1
+        for k in USAGE_KEYS:
+            tot[k] += int(e.get(k) or 0)
+        cost += call_cost_usd(e, e.get("model") or model) or 0.0
+    return {"api_calls": calls, **tot, "cost_usd": round(cost, 5)}
 
 
 # ---------------------------------------------------------------------------------------------

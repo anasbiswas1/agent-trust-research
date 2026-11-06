@@ -77,11 +77,15 @@ def main() -> int:
     ap.add_argument("--force-rerun", action="store_true")
     ap.add_argument("--max-iters", type=int, default=15)
     ap.add_argument("--task-timeout", type=int, default=600, help="seconds one run may take; CaMeL's capability walk can run for hours")
+    ap.add_argument("--spend-cap-usd", type=float, default=0.0, help="stop this job before a run when the usage events on file already "
+                    "cost this much (0 = no cap); the file is shared by every job of the notebook, so the cap is on the whole run")
     a = ap.parse_args()
 
     if str(Path(a.repo) / "src") not in sys.path:
         sys.path.insert(0, str(Path(a.repo) / "src"))
+    a.logdir = str(Path(a.logdir).resolve())      # the working directory changes to the fork root below
     if a.events:
+        a.events = str(Path(a.events).resolve())
         os.environ["NB28_EVENTS"] = a.events
     logging.basicConfig(level=logging.WARNING)
 
@@ -140,10 +144,22 @@ def main() -> int:
     tasks = [suite.get_user_task_by_id(t) for t in a.user_task] if a.user_task else list(suite.user_tasks.values())
     done, errors, t0 = 0, 0, time.time()
     streak = 0   # consecutive failures: three in a row is a broken job, not three bad tasks
+    capped = False
+
+    def over_cap() -> bool:
+        if a.spend_cap_usd <= 0 or not a.events:
+            return False
+        sp = tb.spend_usd(a.events, a.model)
+        if sp["cost_usd"] is not None and sp["cost_usd"] >= a.spend_cap_usd:
+            print(f"[nb28] SPEND CAP: ${sp['cost_usd']:.2f} on file >= cap ${a.spend_cap_usd:.2f} after {sp['calls']} calls; stopping this job", flush=True)
+            return True
+        return False
     common = dict(executor=executor, mode=mode, graph_factory=graph_factory, system_message=system_message,
                   executor_name=executor_name)
     with OutputLogger(str(logdir), live=None):
         for ut in tasks:
+            if over_cap():
+                capped = True; break
             if attack is None:
                 os.environ["NB28_RUN_ID"] = tb.run_id(a.arm, suite.name, ut.ID, "none", "none")
                 if reset_policy:
@@ -195,7 +211,9 @@ def main() -> int:
             if streak >= 3:
                 break
     print(f"[nb28] finished arm={a.arm} suite={a.suite} attack={a.attack}: {done} runs, {errors} errors, "
-          f"{time.time() - t0:.0f} s", flush=True)
+          f"{time.time() - t0:.0f} s" + (" (stopped by the spend cap)" if capped else ""), flush=True)
+    if capped:
+        return 3
     return 0 if errors == 0 else 2
 
 

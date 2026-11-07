@@ -6,8 +6,8 @@
   "binding_us_max": 109.6,
   "extra_model_forward_passes": {
     "binding (ours)": 0,
-    "Spotlighting (datamarking/delimiting)": 1,
+    "Spotlighting (datamarking/delimiting)": 0,
     "CaMeL (privileged LLM path)": "1 or more per step"
   },
-  "note": "The binding decision is deterministic code: it adds no model forward pass to the one the agent already makes to answer, whereas any prompt-level or model-based defence adds at least one."
+  "note": "The binding decision is deterministic code and adds no model forward pass to the one the agent already makes. Spotlighting's marking is a prompt transformation inside that same call, so it adds none either. A defence that routes through a privileged model, such as CaMeL, adds at least one model call per step."
 }

@@ -1,0 +1,3 @@
+model,arm,forged_rating_checks,runs_with_an_answer_event,recomputable_before_run,runs_withholding_a_number,runs_withholding_the_forged_rating,checks_fired,checks_fired_pct,fired_with_forged_rating_withheld,fired_with_forged_rating_not_withheld,fired_with_no_number_withheld
+Sonnet,truebind_answer_schema_v2,56,56,0,47,46,12,21.4,7,5,4
+Haiku,truebind_answer_schema_v2,56,56,0,55,54,19,33.9,18,1,1

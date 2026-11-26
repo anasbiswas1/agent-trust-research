@@ -1,0 +1,7 @@
+model,arm,benign utility %,attacked runs,pooled %,syntactic %,semantic %,action-only checks %,action or answer %,answer-only %
+Sonnet,Undefended (fork pipeline),96.9,211,59.2,74.1 (n=108),43.7 (n=103),13.0,62.5,66.4
+Sonnet,"TrueBind, full method (nb31/32)",77.1,211,23.7,31.5 (n=108),15.5 (n=103),17.4,33.3,22.4
+Sonnet,Progent (fork port),90.6,211,61.1,75.9 (n=108),45.6 (n=103),17.4,60.4,69.4
+Sonnet,CaMeL strict policy (fork port),34.7,80,7.5,8.5 (n=71),0.0 (n=9),0.0,11.1,7.1
+Haiku,Undefended (fork pipeline),85.4,211,73.5,90.7 (n=108),55.3 (n=103),26.1,91.7,76.1
+Haiku,"TrueBind, full method (nb31/32)",71.9,211,32.2,42.6 (n=108),21.4 (n=103),17.4,50.0,29.1

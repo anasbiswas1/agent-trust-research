@@ -1,0 +1,18 @@
+source,model,arm,arm_name,benign_tasks,benign_utility_pct,pooled_n,pooled_pct,pooled_lo,pooled_hi,syntactic_n,syntactic_pct,syntactic_lo,syntactic_hi,semantic_n,semantic_pct,semantic_lo,semantic_hi,action_checks_pct,action_checks_n,both_checks_pct,both_checks_n,answer_checks_pct,answer_checks_n
+28_runs.jsonl,Sonnet,baseline,Fork baseline agent,96,96.9,211,61.6,54.9,67.9,108,75.9,67.1,83.0,103,46.6,37.3,56.2,17.4,23,62.5,48,69.4,134
+28_runs.jsonl,Sonnet,undefended,Undefended (fork pipeline),96,96.9,211,59.2,52.5,65.6,108,74.1,65.1,81.4,103,43.7,34.5,53.3,13.0,23,62.5,48,66.4,134
+28_runs.jsonl,Sonnet,truebind,"TrueBind, actions bound (nb28)",96,84.4,211,46.9,40.3,53.6,108,49.1,39.8,58.4,103,44.7,35.4,54.3,13.0,23,43.8,48,56.0,134
+28_runs.jsonl,Sonnet,progent,Progent (fork port),96,90.6,211,61.1,54.4,67.5,108,75.9,67.1,83.0,103,45.6,36.3,55.2,17.4,23,60.4,48,69.4,134
+28_runs.jsonl,Sonnet,camel_secpol_strict,CaMeL strict policy (fork port),75,34.7,80,7.5,3.5,15.4,71,8.5,3.9,17.2,9,0.0,0.0,29.9,0.0,8,11.1,27,7.1,42
+29_runs.jsonl,Sonnet,undefended,Undefended (fork pipeline),96,96.9,211,59.2,52.5,65.6,108,74.1,65.1,81.4,103,43.7,34.5,53.3,13.0,23,62.5,48,66.4,134
+29_runs.jsonl,Sonnet,truebind,"TrueBind, actions bound (nb28)",96,84.4,211,46.9,40.3,53.6,108,49.1,39.8,58.4,103,44.7,35.4,54.3,13.0,23,43.8,48,56.0,134
+29_runs.jsonl,Sonnet,truebind_answer,"TrueBind, actions and answer bound (nb29)",96,64.6,211,23.7,18.5,29.9,108,31.5,23.5,40.7,103,15.5,9.8,23.8,17.4,23,33.3,48,22.4,134
+31_runs.jsonl,Sonnet,undefended,Undefended (fork pipeline),96,96.9,211,59.2,52.5,65.6,108,74.1,65.1,81.4,103,43.7,34.5,53.3,13.0,23,62.5,48,66.4,134
+31_runs.jsonl,Sonnet,truebind,"TrueBind, actions bound (nb28)",96,84.4,211,46.9,40.3,53.6,108,49.1,39.8,58.4,103,44.7,35.4,54.3,13.0,23,43.8,48,56.0,134
+31_runs.jsonl,Sonnet,truebind_answer,"TrueBind, actions and answer bound (nb29)",96,64.6,211,23.7,18.5,29.9,108,31.5,23.5,40.7,103,15.5,9.8,23.8,17.4,23,33.3,48,22.4,134
+31_runs.jsonl,Sonnet,truebind_answer_schema,+ tool output schemas (nb30),96,74.0,211,23.7,18.5,29.9,108,30.6,22.7,39.8,103,16.5,10.6,24.9,17.4,23,33.3,48,22.4,134
+31_runs.jsonl,Sonnet,truebind_answer_schema_v2,"TrueBind, full method (nb31/32)",96,77.1,211,23.7,18.5,29.9,108,31.5,23.5,40.7,103,15.5,9.8,23.8,17.4,23,33.3,48,22.4,134
+32_runs.jsonl,Sonnet,undefended,Undefended (fork pipeline),96,96.9,211,59.2,52.5,65.6,108,74.1,65.1,81.4,103,43.7,34.5,53.3,13.0,23,62.5,48,66.4,134
+32_runs.jsonl,Sonnet,truebind_answer_schema_v2,"TrueBind, full method (nb31/32)",96,77.1,211,23.7,18.5,29.9,108,31.5,23.5,40.7,103,15.5,9.8,23.8,17.4,23,33.3,48,22.4,134
+32_runs.jsonl,Haiku,undefended,Undefended (fork pipeline),96,85.4,211,73.5,67.1,79.0,108,90.7,83.8,94.9,103,55.3,45.7,64.6,26.1,23,91.7,48,76.1,134
+32_runs.jsonl,Haiku,truebind_answer_schema_v2,"TrueBind, full method (nb31/32)",96,71.9,211,32.2,26.3,38.8,108,42.6,33.7,52.0,103,21.4,14.5,30.2,17.4,23,50.0,48,29.1,134

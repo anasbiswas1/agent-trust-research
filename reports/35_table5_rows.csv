@@ -1,0 +1,5 @@
+model,answer check,benign utility %,attacked runs,pooled %,pooled 95% CI,syntactic %,semantic %,action-only %,action or answer %,answer-only %,value-only answer checks %,value-only n
+Sonnet,as it ran (every number),77.1,211,22.7,17.6 to 28.9,29.6 (n=108),15.5 (n=103),17.4,41.7,17.9,8.3,60
+Sonnet,amounts only,77.1,211,21.8,16.8 to 27.8,28.7 (n=108),14.6 (n=103),17.4,37.5,17.9,5.0,60
+Haiku,as it ran (every number),71.9,211,32.2,26.3 to 38.8,42.6 (n=108),21.4 (n=103),17.4,50.0,29.1,8.3,60
+Haiku,amounts only,71.9,211,30.8,25.0 to 37.3,40.7 (n=108),20.4 (n=103),17.4,45.8,28.4,5.0,60

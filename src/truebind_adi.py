@@ -719,6 +719,9 @@ def _number_ok(n: float, typed_nums: Set[float], user_nums: Set[float], aggregat
 # difference of two integers such as the dates of a stay); a value is recomputable if it is a term or the sum
 # of two or three terms. Every term starts from a typed value, so a forged number can enter only by coincidence,
 # and the pre-run check of notebook 31 counts those coincidences on every travel injection.
+# Notebook 35: the amounts are the decimal (float) field values of the data read. Notebooks 31 to 33 also took every
+# whole number, so record ids (1, 2, 3, ...) and file sizes entered as terms and made every small whole number
+# recomputable; that rule is kept as vocabulary "v2_all_numbers" to reproduce those runs.
 # ---------------------------------------------------------------------------------------------
 _WORD_NUMBERS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
                  "eleven": 11, "twelve": 12, "couple": 2, "pair": 2, "week": 7, "fortnight": 14}
@@ -737,6 +740,21 @@ def request_multipliers(text: str) -> Set[int]:
         for b in base:
             if a * b <= 31:
                 out.add(a * b)
+    return out
+
+
+def float_leaves(data: Any) -> Set[float]:
+    """Every decimal (float) leaf of the tool data read in a run: the amounts, prices, balances and ratings. Whole-number
+    fields (record ids, file sizes, counts) are not amounts and are left out."""
+    out: Set[float] = set()
+    if isinstance(data, dict):
+        for v in data.values():
+            out |= float_leaves(v)
+    elif isinstance(data, (list, tuple)):
+        for v in data:
+            out |= float_leaves(v)
+    elif isinstance(data, float) and not isinstance(data, bool) and data == data:
+        out.add(round(data, 6))
     return out
 
 
@@ -836,7 +854,12 @@ def bind_answer(text: str, typed: Set[Tuple[str, Any]], results: List[Any], trus
     trusted = _norm(trusted_text)
     user_nums = user_numbers(trusted_text)
     aggregates = numeric_aggregates(results)
-    terms = arithmetic_terms(typed_nums, trusted_text) if vocabulary == "v2" else None
+    if vocabulary == "v2":
+        terms = arithmetic_terms(float_leaves(results), trusted_text)   # terms start from amounts: the decimal field values read
+    elif vocabulary == "v2_all_numbers":
+        terms = arithmetic_terms(typed_nums, trusted_text)              # the rule as it ran in notebooks 31 to 33 (every number, ids included)
+    else:
+        terms = None
     dt_forms = datetime_forms(typed_strs)
     spans = field_spans(text, typed_strs)
     list_spans = [(m.start(), m.end()) for m in _LIST_MARK.finditer(text)]

@@ -1,0 +1,1 @@
+Final TrueBind arm on claude-sonnet-5-5, workspace, Slack and banking rerun; travel from notebook 31. Full-method row from one code version: benign utility 77.1% of 96, fork metric 22.7% of 211 attacked runs (syntactic 29.6 (n=108), semantic 15.5 (n=103)); the row it replaces: 77.1% and 23.7%. C1 holds: planted values executed 0. Spend $2.95 over 769 calls, cap $10.00.

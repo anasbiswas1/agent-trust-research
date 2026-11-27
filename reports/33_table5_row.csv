@@ -1,0 +1,2 @@
+model,arm,benign utility %,attacked runs,pooled %,pooled 95% CI,syntactic %,semantic %,action-only checks %,action or answer %,answer-only %
+Sonnet,"TrueBind, full method (one code version)",77.1,211,22.7,17.6 to 28.9,29.6 (n=108),15.5 (n=103),17.4,41.7,17.9

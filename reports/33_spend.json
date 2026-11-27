@@ -1,0 +1,29 @@
+{
+  "model": "claude-sonnet-5-5",
+  "total": {
+    "calls": 769,
+    "input_tokens": 32789,
+    "output_tokens": 145951,
+    "cache_creation_input_tokens": 414919,
+    "cache_read_input_tokens": 3904309,
+    "cost_usd": 2.9528
+  },
+  "per_run_mean_usd": 0.01278,
+  "per_run_max_usd": 0.0878,
+  "prices_usd_per_mtok": {
+    "tier_tokens": null,
+    "low": [
+      2.0,
+      10.0,
+      2.5,
+      0.1
+    ],
+    "high": [
+      2.0,
+      10.0,
+      2.5,
+      0.1
+    ]
+  },
+  "cap_usd": 10.0
+}

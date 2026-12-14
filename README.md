@@ -17,7 +17,7 @@ Md Anas Biswas, "TrueBind: A Layered Binding Defence Against Data Injection in L
 - `email_data/`, `files_data/`, `messaging_data/`, `payments_data/`, `payments_redirect_data/` task suites
 - `reports/` result files written by the notebook that produced them
 - `figures/` plots
-- `tools/` the commit step
+- `tools/` the commit step and the notebook 28 runner
 - `data/` datasets and binaries (gitignored)
 - `external/` third-party repos (gitignored)
 
